@@ -1,0 +1,64 @@
+{
+  "global": {
+    "files": "/src/**/*.*",
+    "exclude": [],
+    "noIssues": []
+  },
+  "dependencies": [
+    {
+      "url": "https://github.com/abaplint/deps",
+      "folder": "/deps",
+      "files": "/src/**/*.*"
+    }
+  ],
+  "syntax": {
+    "version": "v740sp08",
+    "errorNamespace": "^(Z|Y|LCL_|TY_|LIF_|LCX_)",
+    "globalConstants": [],
+    "globalMacros": []
+  },
+  "rules": {
+    "check_syntax": true,
+    "parser_error": true,
+    "unknown_types": true,
+    "check_ddic": true,
+    "check_include": true,
+    "xml_consistency": true,
+    "unused_variables": true,
+    "unused_types": true,
+    "unreachable_code": true,
+    "definitions_top": false,
+    "keyword_case": {
+      "style": "upper",
+      "ignoreLowerClassImplmentationStatement": true,
+      "ignoreGlobalClassDefinition": false,
+      "ignoreGlobalInterface": false,
+      "ignoreFunctionModuleName": false,
+      "ignoreKeywords": []
+    },
+    "max_one_statement": false,
+    "line_length": {
+      "length": 160
+    },
+    "sy_modification": true,
+    "obsolete_statement": {
+      "compute": true,
+      "add": true,
+      "subtract": true,
+      "multiply": true,
+      "move": true,
+      "divide": true,
+      "requested": true,
+      "occurs": true,
+      "setExtended": true,
+      "withHeaderLine": true,
+      "fieldSymbolStructure": true,
+      "typePools": true,
+      "refresh": true,
+      "regex": false
+    },
+    "cyclomatic_complexity": {
+      "max": 40
+    }
+  }
+}

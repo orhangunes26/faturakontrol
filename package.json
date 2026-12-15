@@ -1,0 +1,11 @@
+{
+  "name": "zfd-fatura-kontrol",
+  "private": true,
+  "description": "SAP elektrik faturası doğrulama (ABAP, abapGit)",
+  "scripts": {
+    "lint": "abaplint"
+  },
+  "devDependencies": {
+    "@abaplint/cli": "^2.120.146"
+  }
+}

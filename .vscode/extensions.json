@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "larshp.vscode-abaplint",
+    "murbani.vscode-abap-remote-fs",
+    "mechatroner.rainbow-csv"
+  ]
+}
