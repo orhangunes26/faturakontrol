@@ -12,6 +12,7 @@ Kullanıcıyla Türkçe konuş. Koddaki metinler, yorumlar ve commit mesajları 
   - `lcl_rapor` — SALV özet listesi, bulgu listesi, detay penceresi
 - `src/zfd_fatura_kontrol.prog.xml` — program özellikleri ve seçim metinleri (yeni parametre eklenirse buraya da `<item>` eklenmeli; metin 8 boşlukla başlar, LENGTH = boşluklar dahil uzunluk)
 - `src/zfd_tarife.tabl.xml` — tarife tablosu ZFD_TARIFE (TARIFE + GECERLI_BAS anahtar; fiyatlar tarihli)
+- `src/zfd_tarife_bakim.prog.abap` — ZFD_TARIFE bakım programı (SM30 yerine): REUSE_ALV_GRID_DISPLAY_LVC ile düzenlenebilir liste, `lcl_bakim` sınıfı; tarife kodunu `lcl_ayristir=>normalize` ile aynı kuralla saklar (iki yerde aynı tutulmalı)
 - `test/ornek_faturalar.csv` — 49 fatura, bilerek 7 hata + 2 uyarı konmuş
 - `docs/KURULUM.md` — tablo alanları, örnek tarifeler, dosya biçimi, kontrol listesi
 
@@ -34,4 +35,4 @@ Kullanıcıyla Türkçe konuş. Koddaki metinler, yorumlar ve commit mesajları 
 ## Açık işler
 - ABAP Unit testleri (lcl_kontrol için)
 - lcl_isu_okuyucu: ERCH / EVER / EANLH / EABL / ERDK-ERDZ bağlantısı — ERDZ işlem tiplerinin kalemlere eşlemesi kullanıcıdan öğrenilecek
-- ZFD_TARIFE tablo bakımı (SM30) abapGit ile taşınmıyor, SAP'de elle üretiliyor
+- ZFD_TARIFE_BAKIM taşıma talebine yazmıyor ve değişiklik kaydı tutmuyor; gerekirse eklenecek

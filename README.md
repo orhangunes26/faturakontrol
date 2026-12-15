@@ -11,6 +11,8 @@ src/
   zfd_fatura_kontrol.prog.abap   rapor kaynak kodu
   zfd_fatura_kontrol.prog.xml    rapor özellikleri ve seçim metinleri
   zfd_tarife.tabl.xml            tarife tablosu ZFD_TARIFE
+  zfd_tarife_bakim.prog.abap     tarife bakım programı (SM30 yerine)
+  zfd_tarife_bakim.prog.xml      bakım programı özellikleri ve seçim metinleri
 test/ornek_faturalar.csv         içine bilerek hata konmuş 49 test faturası
 docs/KURULUM.md                  tablo, tarife, dosya biçimi ve test ayrıntıları
 abaplint.json                    statik kontrol ayarları (ABAP 7.40 SP08)
@@ -25,8 +27,8 @@ abapGit yalnızca `/src/` altını SAP'ye çeker; diğer dosyalar sadece git tar
 1. SE80 veya SE21 ile paket oluşturun: `ZFD_FATURA` (veya kendi adınız; paket adı depoda sabit değildir).
 2. `ZABAPGIT` (veya `ZABAPGIT_STANDALONE`) → **New Online** → depo URL'si → paket `ZFD_FATURA` → **Pull**.
    Sistem dışarıya çıkamıyorsa: depoyu zip olarak indirin → **New Offline** → **Import zip**.
-3. ZFD_TARIFE için tablo bakımını oluşturun (abapGit taşımaz): SE11 → Utilities → Table Maintenance Generator, yetki grubu `&NC&`, fonksiyon grubu `ZFD_TARIFE`, tek ekran.
-4. SM30 → ZFD_TARIFE ile fiyatları girin (`docs/KURULUM.md`, bölüm 1).
+3. `ZFD_TARIFE_BAKIM` programıyla (SE38) fiyatları girin (`docs/KURULUM.md`, bölüm 1). Tablo bakım ekranı (SM30) üretmeye gerek yok.
+4. İsteğe bağlı: SE93 ile bakım programına işlem kodu verin (ör. `ZFD_TARIFE`).
 5. `ZFD_FATURA_KONTROL` raporunu `test/ornek_faturalar.csv` ile çalıştırın: 49 faturadan 7 hatalı, 2 uyarılı beklenir.
 
 ## Geliştirme akışı (VS Code)

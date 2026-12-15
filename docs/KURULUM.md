@@ -23,7 +23,15 @@ Teslim sınıfı **C**, tablo bakımı izinli (Display/Maintenance Allowed).
 
 Teknik ayarlar: veri sınıfı APPL2, boyut kategorisi 0, arabellek yok.
 
-**Tablo bakımı:** SE11 → Utilities → Table Maintenance Generator. Yetki grubu &NC& (veya sizin grubunuz), fonksiyon grubu ZFD_TARIFE, tek ekran. Fiyatlar SM30 → ZFD_TARIFE ile girilir.
+**Tablo bakımı:** Fiyatlar `ZFD_TARIFE_BAKIM` programıyla girilir (SE38 veya SE93 ile verilen işlem kodu). SM30 ekranı üretmeye gerek yoktur.
+
+- Seçim ekranında tarife koduna göre süzülebilir; "Değiştirme modu" işaretli değilse yalnızca görüntülenir.
+- Düzenlenebilir listede araç çubuğundan satır eklenir, kopyalanır, silinir; kaydetme düğmesi (Ctrl+S) kontrol yapar, özeti gösterip onay ister.
+- Kaydetmeden önce kontroller: tarife ve tarih boş olamaz; enerji fiyatı > 0; fiyatlar ve kademe limiti negatif olamaz; kademe limiti girildiyse kademe üstü fiyat zorunlu; BTV ve KDV 0–100 arası; aynı tarife + tarih iki kez girilemez; seçim dışında kalan bir kaydın üzerine yazılamaz.
+- Tarife kodu raporla aynı kuralla saklanır: Türkçe harfler sadeleşir, büyük harfe çevrilir, harf ve rakam dışındaki karakterler atılır (`Ticarethane-1` → `TICARETHANE1`).
+- Değiştirme modunda tablo kilitlenir (E_TABLE); başkası açıkken görüntüleme modunda açılır. Kaydedilmemiş değişiklikle çıkılırsa sorulur.
+- Yetki: S_TABU_DIS (yetki grubu `&NC&`) veya S_TABU_NAM (tablo ZFD_TARIFE); görüntüleme için ACTVT 03, değiştirme için 02.
+- SM30'dan farkı: değişiklikler taşıma talebine yazılmaz ve tablo değişiklik kaydı (SCU3) tutulmaz. Fiyatlar her sistemde (geliştirme, test, canlı) ayrı girilir.
 
 **Fiyat değişikliği:** Eski satırı silmeyin, yeni bir GECERLI_BAS ile yeni satır ekleyin. Dönem ortasında fiyat değişirse program tüketimi gün sayısına göre böler ve her parçayı kendi fiyatıyla hesaplar.
 
@@ -59,6 +67,7 @@ Test için örnek satırlar (ornek_faturalar.csv ile uyumlu, gerçek fiyat deği
 | P_HATA | Sadece hatalı ve uyarılı |
 
 4. İsteğe bağlı: SE93 ile `ZFD_FK` işlem kodu (program + seçim ekranı 1000) ve S_TCODE yetkisi.
+5. Tarife bakımı için aynı şekilde `ZFD_TARIFE_BAKIM` programı (seçim metinleri: S_TAR = Tarife kodu, P_DEGIS = Değiştirme modu); abapGit ile birlikte gelir.
 
 ## 3. Dosya biçimi
 
